@@ -164,7 +164,7 @@ namespace Khorde.Behavior.Authoring
 						foreach(var hash in subgraphStack.Hashes)
 							subgraphStackIds[i++] = hash;
 
-						var portPairs = builder.Allocate(ref builderExecNodeExecPorts.ElementAt(index).pairs, execPorts.Length);
+						var portPairs = builder.Allocate(ref builderExecNodeExecPorts.UnsafeElementAt(index).pairs, execPorts.Length);
 						for(int k = 0; k < execPorts.Length; k++)
 						{
 							if(execPorts[k] != null)

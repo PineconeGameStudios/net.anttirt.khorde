@@ -344,7 +344,7 @@ namespace Khorde.Behavior
 						case BTExec.BTExecType.Sequence:
 							if(frames[^1].childIndex < node.data.sequence.children.Length)
 							{
-								frames.ElementAt(frames.Length - 1).execOutputIndex = frames[^1].childIndex;
+								frames.UnsafeElementAt(frames.Length - 1).execOutputIndex = frames[^1].childIndex;
 								Call(ref data, node.data.sequence.children[frames[^1].childIndex]);
 							}
 							else
@@ -365,7 +365,7 @@ namespace Khorde.Behavior
 									if(child.condition.Evaluate<bool>(in exprContext))
 									{
 										any = true;
-										frames.ElementAt(frames.Length - 1).execOutputIndex = (byte)childIndex;
+										frames.UnsafeElementAt(frames.Length - 1).execOutputIndex = (byte)childIndex;
 										Call(ref data, child.nodeId);
 										break;
 									}
@@ -467,12 +467,12 @@ namespace Khorde.Behavior
 							{
 								if(node.data.@if.condition.Evaluate<bool>(in exprContext))
 								{
-									frames.ElementAt(frames.Length - 1).execOutputIndex = 0;
+									frames.UnsafeElementAt(frames.Length - 1).execOutputIndex = 0;
 									Call(ref data, node.data.@if.then);
 								}
 								else
 								{
-									frames.ElementAt(frames.Length - 1).execOutputIndex = 1;
+									frames.UnsafeElementAt(frames.Length - 1).execOutputIndex = 1;
 									Call(ref data, node.data.@if.@else);
 								}
 							}
@@ -568,7 +568,7 @@ namespace Khorde.Behavior
 									}
 									else
 									{
-										frames.ElementAt(frames.Length - 1).execOutputIndex = 1;
+										frames.UnsafeElementAt(frames.Length - 1).execOutputIndex = 1;
 										Call(ref data, query.failure);
 									}
 
@@ -841,7 +841,7 @@ namespace Khorde.Behavior
 
 								if(index != -1)
 								{
-									frames.ElementAt(frames.Length - 1).execOutputIndex = (byte)index;
+									frames.UnsafeElementAt(frames.Length - 1).execOutputIndex = (byte)index;
 									Call(ref data, node.data.utilitySelector.actions[index].nodeId);
 								}
 								else
@@ -901,7 +901,7 @@ namespace Khorde.Behavior
 								}
 								else
 								{
-									frames.ElementAt(frames.Length - 1).execOutputIndex = 1;
+									frames.UnsafeElementAt(frames.Length - 1).execOutputIndex = 1;
 									Call(ref data, node.data.once.then);
 								}
 							}
@@ -931,29 +931,29 @@ namespace Khorde.Behavior
 									{
 										switch(nd.variables[i].type)
 										{
-										case ExpressionValueType.Int:
-											text.Append(nd.variables[i].expr.Evaluate<int>(exprContext));
-											break;
+											case ExpressionValueType.Int:
+												text.Append(nd.variables[i].expr.Evaluate<int>(exprContext));
+												break;
 
-										case ExpressionValueType.Float:
-											text.Append(nd.variables[i].expr.Evaluate<float>(exprContext));
-											break;
+											case ExpressionValueType.Float:
+												text.Append(nd.variables[i].expr.Evaluate<float>(exprContext));
+												break;
 
-										case ExpressionValueType.Bool:
-											if(nd.variables[i].expr.Evaluate<bool>(exprContext))
-												text.Append((FixedString32Bytes)"true");
-											else
-												text.Append((FixedString32Bytes)"false");
-											break;
+											case ExpressionValueType.Bool:
+												if(nd.variables[i].expr.Evaluate<bool>(exprContext))
+													text.Append((FixedString32Bytes)"true");
+												else
+													text.Append((FixedString32Bytes)"false");
+												break;
 
-										case ExpressionValueType.Entity:
-											var entity = nd.variables[i].expr.Evaluate<Entity>(exprContext);
-											text.Append((FixedString32Bytes)"Entity(");
-											text.Append(entity.Index);
-											text.Append(':');
-											text.Append(entity.Version);
-											text.Append(')');
-											break;
+											case ExpressionValueType.Entity:
+												var entity = nd.variables[i].expr.Evaluate<Entity>(exprContext);
+												text.Append((FixedString32Bytes)"Entity(");
+												text.Append(entity.Index);
+												text.Append(':');
+												text.Append(entity.Version);
+												text.Append(')');
+												break;
 										}
 									}
 								}
