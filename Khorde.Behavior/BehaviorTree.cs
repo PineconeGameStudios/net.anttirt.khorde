@@ -13,7 +13,7 @@ namespace Khorde.Behavior
 		public BlobAssetReference<BTData> tree;
 	}
 
-	public struct BTState : IComponentData
+	public struct BTState : IComponentData, IEnableableComponent
 	{
 		// only one stack at a time can execute a query; others must wait
 		int queryExecutorStackIndexPlusOne;

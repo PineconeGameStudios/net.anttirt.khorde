@@ -273,6 +273,9 @@ namespace Khorde.Behavior
 					builder.WithAll<BehaviorTree>();
 					builder.WithNone<BTQueryHolder>();
 
+					// require BTState (enabled) so entities with it disabled don't get flagged
+					builder.WithAll<BTState>();
+
 					if(clientWorld)
 					{
 						builder.WithAll<Simulate>();
